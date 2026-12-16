@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <title>タンクバトル</title>
-<meta name="claude:search" content="真上から見た視点の戦車ゲーム。自分の戦車を動かし、狙った方向に弾を撃って敵戦車を全滅させる。弾は壁で一度跳ね返る。ステージが進むと敵が増える。タンクシューティングに似ている。">
+<meta name="claude:search" content="真上から見た視点の戦車ゲーム。自分の戦車を動かし、狙った方向に弾を撃って敵戦車を全滅させる。弾は壁で一度跳ね返る。ステージが進むと敵が増える。">
 <style>
 :root{--bg:#dfe7d6;--ink:#1f2a1c;--btn:#f4f7ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#162016;--ink:#e6efe0;--btn:#2a3a28}}
@@ -60,20 +60,20 @@ const STG=[{"t":"壁にはね返る弾を使おう","w":[[200,60,40,100],[200,24
 {"t":"裏2:超高速！ワープで翻弄しろ","w":[[260,60,40,100],[260,240,40,100]],"b":[],"h":[],"m":[[345,200]],"u":[],"v":[[400,100,100,30,"x",60,1.1,0]],"p":[[120,60,540,340]]},
 {"t":"裏3:壁の迷路！HP5の追尾ボス","w":[[140,40,40,100],[140,260,40,100],[240,20,40,60],[240,140,40,120],[240,320,40,60],[340,60,40,100],[340,240,40,100],[440,20,40,60],[440,140,40,120],[440,320,40,60]],"b":[],"h":[],"m":[],"u":[],"v":[],"p":[]}];
 const TY={
-  brown:{c:'#8a6a3c',sp:0,bs:2.8,mb:2,dg:0,f:[90,150]},
-  green:{c:'#4fa24a',sp:1,bs:3.2,mb:2,dg:0,f:[80,140]},
-  purple:{c:'#8a46c8',sp:1.4,bs:4,mb:2,dg:0,f:[70,120]},
-  yellow:{c:'#e8c230',sp:.35,bs:5.8,mb:2,dg:0,f:[80,130]},
-  white:{c:'#ececec',sp:2.3,bs:3.2,mb:2,dg:1,f:[70,120]},
-  black:{c:'#3a3a40',sp:1,bs:3.4,mb:5,dg:0,nk:1,f:[14,28]},
-  red:{c:'#d63a2f',sp:2,bs:5.8,mb:2,dg:1,f:[60,110]},
+  sentry:{c:'#7d8a6a',sp:0,bs:2.8,mb:2,dg:0,f:[90,150]},
+  scout:{c:'#e0b43c',sp:1,bs:3.2,mb:2,dg:0,f:[80,140]},
+  sniper:{c:'#c23b6e',sp:.35,bs:5.8,mb:2,dg:0,f:[80,130]},
+  hunter:{c:'#2f9e9a',sp:1.4,bs:4,mb:2,dg:0,f:[70,120]},
+  gatling:{c:'#7a3e2a',sp:1,bs:3.4,mb:5,dg:0,nk:1,f:[14,28]},
+  dodger:{c:'#9b8cf0',sp:2.3,bs:3.2,mb:2,dg:1,f:[70,120]},
+  elite:{c:'#a6d93b',sp:2,bs:5.8,mb:2,dg:1,f:[60,110]},
   gold:{c:'#e3a824',sp:2,bs:5.8,mb:5,dg:1,nk:1,im:1,f:[14,28]},
   silver:{c:'#b7bec9',sp:2,bs:5.8,mb:5,dg:1,nk:1,im:1,f:[14,28]},
   ex1:{c:'#e0489f',sp:2,bs:5.8,mb:5,dg:1,nk:1,im:1,f:[14,28],hm:.04,hp:2},
   ex2:{c:'#25c4e8',sp:3,bs:8.7,mb:5,dg:1,nk:1,im:1,f:[14,28],hp:2},
   ex3:{c:'#4b1f8f',sp:2,bs:5.8,mb:5,dg:1,nk:1,im:1,f:[14,28],hm:.04,hp:5}
 };
-const ORD=['brown','green','purple','yellow','white','black','red'];
+const ORD=['sentry','scout','sniper','hunter','gatling','dodger','elite'];
 const fl=document.createElement('canvas'),vg=document.createElement('canvas');fl.width=vg.width=W;fl.height=vg.height=H;
 let AL=[],warps=[],shk=0,FX=[],SM=[],PS=[],js=null,st='home',stage=1,lives=3,score=0,P,E=[],B=[],walls=[],holes=[],mines=[],keys={},aim={x:W,y:H/2},msg='',ct=0;
 const fr=o=>o===P||o.al;
